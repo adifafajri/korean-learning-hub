@@ -290,7 +290,7 @@ def build(p):
                   f'<dl>{dl}</dl>{t.get("extra","")}<p class="verdict">{t["verdict"]}</p></div></div>')
     why = ''.join(f'<p>{x}</p>' for x in c['why'])
     o.append(f'''<section id="compare" class="band" aria-labelledby="compare-h"><div class="wrap">
-<h2 id="compare-h">{p["tool"]} compared with other tools</h2><p class="lede">{c["lede"]}</p>
+<h2 id="compare-h">Comparison with other tools</h2>{"".join(f"<p>{x}</p>" for x in c["intro"])}
 {c.get("lineup","")}
 <div class="matrix"><table><thead><tr>{thead}</tr></thead><tbody>{rows}</tbody></table></div>
 {tools}
