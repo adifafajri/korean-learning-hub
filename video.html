@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI video with HeyGen</title>
+<meta name="claude:search" content="A student portfolio page about making a promo video with AI video tools. It plays the final HeyGen video, shows screenshots of the HeyGen Video Agent, pros and cons, and the AI Studios and PixVerse videos plus a Runway paywall for comparison, with a reflection on AI video in education. Black and white layout with a red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e2e2e2,#2a2a2a);--grey:light-dark(#f3f3f1,#181818);--acc:#e4002b;--acct:light-dark(#c8001f,#ff5a72);--accsoft:light-dark(#fde6ea,#3a0f17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;font-stretch:112%}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:19px;line-height:1.3;font-weight:700;font-stretch:100%}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit}
+img,video{max-width:100%;height:auto;display:block}
+video{width:100%;background:#000}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft)}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,a:focus-visible,.track:focus-visible{outline:3px solid var(--acct);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.site{border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.site .id{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-block:16px 8px}
+.site .uni{display:flex;align-items:center;gap:14px}
+.site .logo{background:#fff;padding:4px 6px;border-radius:4px}
+.site .logo img{height:48px;width:auto}
+.site .uni b,.site .me b{display:block;font-weight:700;line-height:1.25}
+.site .uni span,.site .me span{font-size:14px;color:var(--soft)}
+.site .me{text-align:end}
+.tabs{display:flex;gap:0 26px;overflow-x:auto;font-size:15.5px}
+.tabs a{flex:none;display:flex;align-items:center;gap:7px;padding:12px 0 13px;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
+.tabs a .ic{color:var(--tc)}
+.tabs .ic{width:18px;height:18px}
+@media(max-width:560px){.site .me{text-align:start}}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--hr,2fr));gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{color:var(--acct);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.hero h1{font-size:clamp(38px,4.8vw,54px);margin-bottom:20px}
+.facts{list-style:none;padding:0;margin:22px 0 0;border-top:2px solid var(--ink)}
+.facts li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.facts .ic{color:var(--acct)}
+.hero .cover{margin:0;background:light-dark(#c9d6ef,#1d2433);display:grid;place-items:center;padding:clamp(16px,3vw,32px)}
+.hero .cover img{max-height:640px;width:auto}
+.hero figure{margin:0}
+.hero .shot img{border:1px solid var(--line);width:100%}
+.hero figcaption,.cap{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .cover img{max-height:520px}}
+
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;background:#000;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:contain;scroll-snap-align:start}
+.ctrl{display:flex;align-items:center;gap:8px;margin-top:12px}
+.ctrl button{width:44px;height:44px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.ctrl button:hover{background:var(--ink);color:var(--bg)}
+.ctrl .count{font-size:14px;color:var(--soft);margin-left:6px;font-variant-numeric:tabular-nums}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.thumbs button{flex:0 0 78px;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.55}
+.thumbs button[aria-current=true]{border-color:var(--acct);opacity:1}
+.thumbs img{aspect-ratio:16/9;width:100%}
+
+.brief{background:var(--ink);color:var(--bg)}
+.brief .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.brief h2{display:flex;gap:12px;align-items:center}
+.brief h2 .ic{width:32px;height:32px;color:var(--acct)}
+.brief blockquote{margin:0 0 18px;font-size:clamp(18px,2vw,22px);line-height:1.5}
+.brief small{display:block;font-size:14px;opacity:.7;max-width:70ch}
+@media(max-width:760px){.brief .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:28px}
+.steps figure{margin:0}
+.steps img{border:1px solid var(--line);width:100%}
+.steps figcaption{margin-top:14px;font-size:15.5px;color:var(--soft);display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px}
+.steps figcaption .ic{grid-row:span 2;width:40px;height:40px;padding:8px;background:var(--accsoft);color:var(--acct)}
+.steps figcaption b{color:var(--ink);font-weight:700;display:block;margin-bottom:2px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+#pros{background:var(--grey)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:24px}
+.cols h3{display:flex;align-items:center;gap:10px;font-size:22px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.cols h3 .ic{width:28px;height:28px}
+.cols .con h3 .ic{color:var(--acct)}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cols li .ic{margin-top:2px;color:var(--soft)}
+.cols li b{font-weight:700;display:block}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+.lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:24px}
+.lineup figure{margin:0}
+.lineup .frame{aspect-ratio:1;background:var(--grey);display:grid;place-items:center;overflow:hidden}
+.lineup .frame img{width:100%;height:100%;object-fit:contain}
+.lineup figcaption{padding-top:10px;font-size:15px;display:flex;justify-content:space-between;gap:8px;border-top:2px solid var(--line);margin-top:10px}
+.lineup .win figcaption{border-top-color:var(--acct)}
+.lineup figcaption b{font-weight:700}
+.lineup figcaption span{color:var(--soft)}
+@media(max-width:860px){.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.matrix{margin-top:clamp(20px,3vw,36px);overflow-x:auto}
+.matrix table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+.matrix th,.matrix td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.matrix thead th{border-bottom:2px solid var(--ink);font-weight:700;white-space:nowrap}
+.matrix thead .ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:var(--acct)}
+.matrix tbody th{font-weight:700}
+.matrix tr.win th,.matrix tr.win td{background:var(--accsoft)}
+.tool{display:grid;grid-template-columns:minmax(0,var(--ml,1.2fr)) minmax(0,1fr);gap:clamp(20px,4vw,52px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line);align-items:start}
+.tool.tall{--ml:.6fr}
+.tool.tall video{aspect-ratio:9/16;width:auto;max-height:620px;margin-inline:auto}
+.tool .media > img{width:100%;background:var(--grey)}
+.tool .media figure{margin:0}
+.tool .media figure img{width:100%}
+.tool .media figure img{border:1px solid var(--line)}
+.tool h3{font-size:22px}
+.tool dl{margin:16px 0 0;display:grid;grid-template-columns:24px 6.5em minmax(0,1fr);gap:12px 10px;font-size:15.5px}
+.tool dl .ic{width:20px;height:20px;margin-top:2px;color:var(--soft)}
+.tool dt{font-weight:700}
+.tool dd{margin:0;color:var(--soft)}
+.tool .verdict{margin-top:16px;padding-top:14px;border-top:2px solid var(--ink);font-weight:600}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);margin-top:12px;padding-top:clamp(28px,4vw,48px);border-top:2px solid var(--ink)}
+.why h3{font-size:26px;display:flex;gap:10px;align-items:center}
+.why h3 .ic{width:28px;height:28px;color:var(--acct)}
+@media(max-width:860px){.tool,.why{grid-template-columns:minmax(0,1fr)}.tool.tall video{max-height:520px}}
+@media(max-width:480px){.tool dl{grid-template-columns:24px minmax(0,1fr)}.tool dd{grid-column:2}}
+
+#education{background:var(--grey)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:24px}
+.grid3 .ic{width:44px;height:44px;padding:9px;background:var(--ink);color:var(--bg);margin-bottom:14px}
+.grid3 h3{margin-bottom:8px}
+.grid3 p{font-size:16px;color:var(--soft)}
+.grid3.limits .ic{background:var(--acct);color:#fff}
+.sub{margin-top:clamp(32px,4vw,52px);font-size:24px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+
+#reflection .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+#reflection h2 .ic{width:40px;height:40px;color:var(--acct);display:block;margin-bottom:14px}
+@media(max-width:760px){#reflection .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+.viewer .cap{margin:8px 0 0;font-size:15px;color:var(--ink);min-height:1.5em;max-width:none}
+.tabs a[href="presentation.html"]{--tc:#e4002b}.tabs a[href="images.html"]{--tc:#f26a00}.tabs a[href="video.html"]{--tc:#12a150}.tabs a[href="chatbot.html"]{--tc:#1f6feb}:root{--acc:#12a150;--acct:light-dark(#0a7a3a,#45d084);--accsoft:light-dark(#e2f5e9,#0f2e1c)}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.4-1.3-1.8-1.3-3 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-gap" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5" stroke-dasharray="3 2.5"/><path d="M12 9v4M12 16h.01"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8.5" r="1.2"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4M7 8h6M7 11h9"/></symbol>
+  <symbol id="i-student" viewBox="0 0 24 24"><path d="M2.5 9L12 5l9.5 4-9.5 4z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11"/><path d="M21.5 9v5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M16 12.5h2M3 9h15V6"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M3.5 9h17M10 9v11"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.7 3.5 5.5 3.5 8.5s-1 5.8-3.5 8.5c-2.5-2.7-3.5-5.5-3.5-8.5s1-5.8 3.5-8.5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></symbol>
+</svg>
+<header class="site">
+  <div class="wrap id">
+    <div class="uni"><span class="logo"><img src="img/cnu-logo.png" alt="Chonnam National University" width="404" height="125"></span><div><b>AI Applications for Education</b><span>Final project portfolio</span></div></div>
+    <div class="me"><b>Sampurno Adifa Fajri</b><span>202630349</span></div>
+  </div>
+  <nav class="wrap tabs" aria-label="Portfolio">
+<a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+<a href="presentation.html"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>Presentation</a>
+<a href="images.html"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Images</a>
+<a href="video.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Video</a>
+<a href="chatbot.html"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Chatbot</a>
+</nav>
+</header>
+<section class="hero band" aria-labelledby="title" style="--hr:1.7fr"><div class="wrap">
+<div><p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Video</p><h1 id="title">My HeyGen promo video</h1><p>For the video task I made a short promotional video for Korean Learning Hub. I tried four AI video tools, and three of them made a finished video.</p><p>I chose the HeyGen video. It is 40 seconds long, explains Hangeul well, and the voice sounds the most natural.</p><ul class="facts"><li><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Main tool: HeyGen (heygen.com), Video Agent</li><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>40 seconds, 5 scenes, landscape</li><li><svg class="ic" aria-hidden="true"><use href="#i-type"/></svg>English voice with captions</li></ul></div>
+<video controls preload="metadata" playsinline poster="img/v-heygen.jpg" width="1280" height="720"><source src="vid/heygen.mp4" type="video/mp4"></video>
+</div></section>
+<section class="brief band" aria-labelledby="brief-h"><div class="wrap">
+<h2 id="brief-h"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>My prompt</h2>
+<div><blockquote>Create a promotional video for a platform called Korean Learning Hub. It is a platform for students from Indonesia to learn Hangeul for study abroad in Korea.</blockquote><small>This is a cleaner version of what I typed in HeyGen (Figure 1). I used the same prompt in AI Studios, PixVerse and Runway.</small></div>
+</div></section>
+<section id="process" class="band" aria-labelledby="process-h"><div class="wrap">
+<h2 id="process-h">How I made it</h2><p class="lede">The HeyGen Video Agent planned the video with me step by step. I could check the script before using my one free video.</p><div class="steps"><figure><img src="img/vshot1.jpg" alt="HeyGen start screen with inspiration cards" width="1600" height="908" loading="lazy"><figcaption><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg><b>Figure 1. Inspiration</b>The start screen shows example styles such as brand intros, captions and formats. A note under the prompt box says free videos can be up to 60 seconds.</figcaption></figure><figure><img src="img/vshot2.jpg" alt="HeyGen plan and review screen with avatar, voice, length and a five scene script" width="1600" height="908" loading="lazy"><figcaption><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><b>Figure 2. Review before generating</b>The agent made a plan, chose music and captions, and showed everything on one screen. I could read the five-scene script and check the avatar, voice, length and language before I pressed Generate.</figcaption></figure><figure><img src="img/vshot4.jpg" alt="HeyGen finished video with a note about a changed label and a feedback box" width="1600" height="908" loading="lazy"><figcaption><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><b>Figure 3. A change to the script</b>After the video was finished, the agent explained one change. It replaced the label "Fast to Master" with "Start Here", because the video could not prove how fast students learn. Then it asked for feedback.</figcaption></figure><figure><img src="img/vshot3.jpg" alt="HeyGen ready to post window with YouTube, Instagram and LinkedIn" width="1600" height="908" loading="lazy"><figcaption><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><b>Figure 4. Ready to post</b>HeyGen can post the video to YouTube, Instagram or LinkedIn and writes the title for you. This would be useful for a real promotion.</figcaption></figure></div>
+</div></section>
+<section id="pros" class="band" aria-labelledby="pros-h"><div class="wrap">
+<h2 id="pros-h">Pros and cons of HeyGen</h2><p class="lede">I watched the video many times and compared it with the plan HeyGen showed me.</p>
+<div class="cols"><div><h3><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Pros</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><div><b>Natural voice</b>The voice sounds close to a real person and has normal pauses. The PixVerse voice sounded robotic compared to it.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><div><b>Correct content</b>The video says Hangeul has 24 basic letters (14 consonants and 10 vowels) and shows all of them with their sounds. This is a good way to show what the platform teaches.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><div><b>Review screen</b>The script, avatar, voice, captions and length were all on one screen before generating. With only one free video, this was important.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><b>Careful claims</b>The agent changed "Fast to Master" to "Start Here" by itself. Gamma did something similar in my presentation task.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><div><b>Real footage</b>The Gangnam subway exit and the campus shots look like real places. They are mixed with simple graphics like the alphabet grid and a campus checklist.</div></li></ul></div>
+<div class="con"><h3><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg>Cons</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><div><b>Presenter does not match the audience</b>The avatar is "Brianna", a Western-looking woman. The video is for Indonesian students going to Korea, so an Indonesian or Korean presenter would feel more personal. I left the avatar on Auto, so I did not choose her.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><div><b>One free video</b>The review screen said I had 1 free video. A second version with another avatar would cost money.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg><div><b>Watermark</b>There is a HeyGen logo in the corner of every scene on the free plan.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><div><b>Hard-to-read scene</b>The scene that introduces the Korean alphabet starts almost empty, with light grey text on a white background.</div></li></ul></div></div>
+</div></section>
+<section id="compare" class="band" aria-labelledby="compare-h"><div class="wrap">
+<h2 id="compare-h">HeyGen compared with other tools</h2><p class="lede">I gave the same prompt to AI Studios, PixVerse and Runway. You can play the other two videos below.</p>
+
+<div class="matrix"><table><thead><tr><th>Tool</th><th><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Free result</th><th><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>Voice and look</th><th><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Content</th><th><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Control</th></tr></thead><tbody><tr class="win"><th>HeyGen</th><td>40 s, landscape</td><td>Natural voice, presenter and real footage</td><td>Correct Hangeul facts</td><td>Review screen and feedback in chat</td></tr><tr><th>AI Studios</th><td>30 s, vertical</td><td>Cinematic AI images, word-by-word captions</td><td>One scene shows an English grammar lesson</td><td>Many questions, scene outline</td></tr><tr><th>PixVerse</th><td>5 s</td><td>Looks and sounds like AI</td><td>Typo in the end card</td><td>Very little</td></tr><tr><th>Runway</th><td>No video on the free plan</td><td colspan="3">The video model needed an upgrade, so I only saw the plan</td></tr></tbody></table></div>
+<div class="tool tall"><div class="media"><video controls preload="metadata" playsinline poster="img/v-aistudios.jpg" width="720" height="1280"><source src="vid/aistudios.mp4" type="video/mp4"></video></div><div><h3>AI Studios</h3><dl><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><dt>Features</dt><dd>An agent asks about the video type, layout and style. Then it writes an outline with scene titles, script, visual direction and music, and you can edit each scene.</dd><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><dt>Usability</dt><dd>The questions helped the video match what I wanted, and the outline was easy to change. Exporting the video took a long time.</dd><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><dt>Outcome</dt><dd>A 30-second vertical video with warm images of students in Seoul, good for Instagram or TikTok. In one scene, the tablet shows a lesson called "Negative Sentences" in English. For a Hangeul platform this is a big mistake.</dd></dl><figure style="margin-top:20px"><img src="img/vaist.jpg" alt="AI Studios outline with key messages and scene details" width="1600" height="908" loading="lazy"><figcaption>AI Studios made an 8-scene outline before making the video.</figcaption></figure><p class="verdict">AI Studios had the best planning screen and the nicest images. I would use it for social media videos after checking each scene.</p></div></div><div class="tool"><div class="media"><video controls preload="metadata" playsinline poster="img/v-pixverse.jpg" width="1280" height="720"><source src="vid/pixverse.mp4" type="video/mp4"></video></div><div><h3>PixVerse</h3><dl><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><dt>Features</dt><dd>Text or image to video with the V6 model.</dd><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><dt>Usability</dt><dd>Fast to start, but the free plan only makes clips of about 5 seconds, so I could not try much.</dd><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><dt>Outcome</dt><dd>A 5-second clip of a student writing at a desk, then an end card. The video and voice look and sound like AI. The end card says "Pepare for Your Study Abroad Journey", so "Prepare" is misspelled, and the app on the laptop is made up.</dd></dl><p class="verdict">PixVerse is too short for a promo video. It could be used for one short background shot.</p></div></div><div class="tool"><div class="media"><figure class=""><img src="img/vrunway.jpg" alt="Runway chat saying video generation is not available on the current plan" width="1600" height="908" loading="lazy"><figcaption>Runway asked me to upgrade before making a video.</figcaption></figure></div><div><h3>Runway</h3><dl><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><dt>Features</dt><dd>An agent that plans a 15-second promo with several shots. It can also make still images or a storyboard.</dd><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><dt>Usability</dt><dd>The chat understood my prompt, but video generation was not available on the free plan, even with 494 credits in my account.</dd><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><dt>Outcome</dt><dd>No video. It offered to make key art or a storyboard.</dd></dl><p class="verdict">I could not test the video quality. For students without a budget, Runway was not usable.</p></div></div>
+<div class="why"><h3><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Why I chose HeyGen</h3><div><p>AI Studios had nicer pictures and a better planning screen. I still chose HeyGen because the content is right. All scenes are about Hangeul or life in Korea, the alphabet facts are correct, and the voice is pleasant to listen to.</p><p>For a school promo, one wrong scene can make people trust the school less. A parent who sees an English grammar lesson in a Korean course video would be confused.</p></div></div>
+</div></section>
+<section id="education" class="band" aria-labelledby="edu-h"><div class="wrap">
+<h2 id="edu-h">AI video in education</h2><p class="lede">Video takes the longest to make by hand, so AI can save teachers a lot of time here. Mistakes are also harder to notice in a video.</p>
+<div class="grid3"><div><svg class="ic" aria-hidden="true"><use href="#i-board"/></svg><h3>Teachers</h3><p>A teacher could turn one lesson, like the 24 Hangeul letters, into a short video for students to watch at home. Then class time can be used for speaking practice. HeyGen has a language setting, so a Korean teacher in Indonesia could make a version in Bahasa Indonesia.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-student"/></svg><h3>Students</h3><p>Students who are shy on camera can write their own script and let an avatar read it. The review screen also shows them how to plan a video scene by scene.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg><h3>Media literacy</h3><p>Students can watch the AI Studios and PixVerse videos and look for the English grammar slide, the typo and the fake app. This helps them think more carefully about videos on social media.</p></div></div>
+<h3 class="sub">Limits and challenges</h3>
+<div class="grid3 limits"><div><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><h3>Ethical</h3><p>An avatar looks like a real teacher, but it is not a real person. Viewers should know the presenter is AI. Avatars can also copy real faces and voices, so schools need clear rules about this.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><h3>Practical</h3><p>Free plans were the biggest problem in this task. HeyGen gave one video, PixVerse gave 5 seconds and Runway gave nothing. Video tools cost more than slide or image tools, so a school would need a budget.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><h3>Technical</h3><p>Videos take a long time to export and the files are big. A mistake in one scene is easy to miss, so a teacher has to watch the whole video before showing it to the class.</p></div></div>
+</div></section>
+<section id="reflection" class="band" aria-labelledby="ref-h"><div class="wrap">
+<h2 id="ref-h"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>What I learned</h2><div><p>Money mattered most in the video task. With slides and images I could try most features for free. With video, one tool gave me nothing and another gave me only five seconds. Students and teachers with no budget can only see a small part of what these tools do.</p><p>I also had to watch more carefully. The first time, I thought the AI Studios video was the best because the images are beautiful. The second time, I noticed the English grammar slide. In a video, the pictures keep moving, so mistakes are easier to miss.</p><p>After three tasks, I see that the tools I chose have something in common. Gamma left gaps when it had no data, Kittl asked who the book was for, and HeyGen removed a claim it could not prove. When I choose an AI tool now, I check if it is honest about what it knows.</p></div>
+</div></section>
+<footer>Sampurno Adifa Fajri · 202630349 · Chonnam National University · AI Applications for Education · December 2026</footer>
+</body>
+</html>

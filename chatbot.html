@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI chatbot with Replika</title>
+<meta name="claude:search" content="A student portfolio page about AI chatbot tools. It shows screenshots of a Replika companion named Bob, including the chat, memory, diary and 3D room, pros and cons, a comparison with D-ID, Chatling and Soul Machines, and a reflection on chatbots in education. Black and white layout with a red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e2e2e2,#2a2a2a);--grey:light-dark(#f3f3f1,#181818);--acc:#e4002b;--acct:light-dark(#c8001f,#ff5a72);--accsoft:light-dark(#fde6ea,#3a0f17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;font-stretch:112%}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:19px;line-height:1.3;font-weight:700;font-stretch:100%}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit}
+img,video{max-width:100%;height:auto;display:block}
+video{width:100%;background:#000}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft)}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,a:focus-visible,.track:focus-visible{outline:3px solid var(--acct);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.site{border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.site .id{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-block:16px 8px}
+.site .uni{display:flex;align-items:center;gap:14px}
+.site .logo{background:#fff;padding:4px 6px;border-radius:4px}
+.site .logo img{height:48px;width:auto}
+.site .uni b,.site .me b{display:block;font-weight:700;line-height:1.25}
+.site .uni span,.site .me span{font-size:14px;color:var(--soft)}
+.site .me{text-align:end}
+.tabs{display:flex;gap:0 26px;overflow-x:auto;font-size:15.5px}
+.tabs a{flex:none;display:flex;align-items:center;gap:7px;padding:12px 0 13px;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);font-weight:700;border-bottom-color:var(--acc)}
+.tabs a .ic{color:var(--tc)}
+.tabs .ic{width:18px;height:18px}
+@media(max-width:560px){.site .me{text-align:start}}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--hr,2fr));gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{color:var(--acct);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.hero h1{font-size:clamp(38px,4.8vw,54px);margin-bottom:20px}
+.facts{list-style:none;padding:0;margin:22px 0 0;border-top:2px solid var(--ink)}
+.facts li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.facts .ic{color:var(--acct)}
+.hero .cover{margin:0;background:light-dark(#c9d6ef,#1d2433);display:grid;place-items:center;padding:clamp(16px,3vw,32px)}
+.hero .cover img{max-height:640px;width:auto}
+.hero figure{margin:0}
+.hero .shot img{border:1px solid var(--line);width:100%}
+.hero figcaption,.cap{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .cover img{max-height:520px}}
+
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;background:#000;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:contain;scroll-snap-align:start}
+.ctrl{display:flex;align-items:center;gap:8px;margin-top:12px}
+.ctrl button{width:44px;height:44px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.ctrl button:hover{background:var(--ink);color:var(--bg)}
+.ctrl .count{font-size:14px;color:var(--soft);margin-left:6px;font-variant-numeric:tabular-nums}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.thumbs button{flex:0 0 78px;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.55}
+.thumbs button[aria-current=true]{border-color:var(--acct);opacity:1}
+.thumbs img{aspect-ratio:16/9;width:100%}
+
+.brief{background:var(--ink);color:var(--bg)}
+.brief .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.brief h2{display:flex;gap:12px;align-items:center}
+.brief h2 .ic{width:32px;height:32px;color:var(--acct)}
+.brief blockquote{margin:0 0 18px;font-size:clamp(18px,2vw,22px);line-height:1.5}
+.brief small{display:block;font-size:14px;opacity:.7;max-width:70ch}
+@media(max-width:760px){.brief .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:28px}
+.steps figure{margin:0}
+.steps img{border:1px solid var(--line);width:100%}
+.steps figcaption{margin-top:14px;font-size:15.5px;color:var(--soft);display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 12px}
+.steps figcaption .ic{grid-row:span 2;width:40px;height:40px;padding:8px;background:var(--accsoft);color:var(--acct)}
+.steps figcaption b{color:var(--ink);font-weight:700;display:block;margin-bottom:2px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+#pros{background:var(--grey)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:24px}
+.cols h3{display:flex;align-items:center;gap:10px;font-size:22px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.cols h3 .ic{width:28px;height:28px}
+.cols .con h3 .ic{color:var(--acct)}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cols li .ic{margin-top:2px;color:var(--soft)}
+.cols li b{font-weight:700;display:block}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+.lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:24px}
+.lineup figure{margin:0}
+.lineup .frame{aspect-ratio:1;background:var(--grey);display:grid;place-items:center;overflow:hidden}
+.lineup .frame img{width:100%;height:100%;object-fit:contain}
+.lineup figcaption{padding-top:10px;font-size:15px;display:flex;justify-content:space-between;gap:8px;border-top:2px solid var(--line);margin-top:10px}
+.lineup .win figcaption{border-top-color:var(--acct)}
+.lineup figcaption b{font-weight:700}
+.lineup figcaption span{color:var(--soft)}
+@media(max-width:860px){.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.matrix{margin-top:clamp(20px,3vw,36px);overflow-x:auto}
+.matrix table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+.matrix th,.matrix td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.matrix thead th{border-bottom:2px solid var(--ink);font-weight:700;white-space:nowrap}
+.matrix thead .ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:var(--acct)}
+.matrix tbody th{font-weight:700}
+.matrix tr.win th,.matrix tr.win td{background:var(--accsoft)}
+.tool{display:grid;grid-template-columns:minmax(0,var(--ml,1.2fr)) minmax(0,1fr);gap:clamp(20px,4vw,52px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line);align-items:start}
+.tool.tall{--ml:.6fr}
+.tool.tall video{aspect-ratio:9/16;width:auto;max-height:620px;margin-inline:auto}
+.tool .media > img{width:100%;background:var(--grey)}
+.tool .media figure{margin:0}
+.tool .media figure img{width:100%}
+.tool .media figure img{border:1px solid var(--line)}
+.tool h3{font-size:22px}
+.tool dl{margin:16px 0 0;display:grid;grid-template-columns:24px 6.5em minmax(0,1fr);gap:12px 10px;font-size:15.5px}
+.tool dl .ic{width:20px;height:20px;margin-top:2px;color:var(--soft)}
+.tool dt{font-weight:700}
+.tool dd{margin:0;color:var(--soft)}
+.tool .verdict{margin-top:16px;padding-top:14px;border-top:2px solid var(--ink);font-weight:600}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);margin-top:12px;padding-top:clamp(28px,4vw,48px);border-top:2px solid var(--ink)}
+.why h3{font-size:26px;display:flex;gap:10px;align-items:center}
+.why h3 .ic{width:28px;height:28px;color:var(--acct)}
+@media(max-width:860px){.tool,.why{grid-template-columns:minmax(0,1fr)}.tool.tall video{max-height:520px}}
+@media(max-width:480px){.tool dl{grid-template-columns:24px minmax(0,1fr)}.tool dd{grid-column:2}}
+
+#education{background:var(--grey)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:24px}
+.grid3 .ic{width:44px;height:44px;padding:9px;background:var(--ink);color:var(--bg);margin-bottom:14px}
+.grid3 h3{margin-bottom:8px}
+.grid3 p{font-size:16px;color:var(--soft)}
+.grid3.limits .ic{background:var(--acct);color:#fff}
+.sub{margin-top:clamp(32px,4vw,52px);font-size:24px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+@media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
+
+#reflection .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+#reflection h2 .ic{width:40px;height:40px;color:var(--acct);display:block;margin-bottom:14px}
+@media(max-width:760px){#reflection .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+.viewer .cap{margin:8px 0 0;font-size:15px;color:var(--ink);min-height:1.5em;max-width:none}
+.tabs a[href="presentation.html"]{--tc:#e4002b}.tabs a[href="images.html"]{--tc:#f26a00}.tabs a[href="video.html"]{--tc:#12a150}.tabs a[href="chatbot.html"]{--tc:#1f6feb}:root{--acc:#1f6feb;--acct:light-dark(#1858c4,#6aa5ff);--accsoft:light-dark(#e4eeff,#0f1f3a)}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.4-1.3-1.8-1.3-3 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-gap" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5" stroke-dasharray="3 2.5"/><path d="M12 9v4M12 16h.01"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8.5" r="1.2"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4M7 8h6M7 11h9"/></symbol>
+  <symbol id="i-student" viewBox="0 0 24 24"><path d="M2.5 9L12 5l9.5 4-9.5 4z"/><path d="M6.5 11v4.5c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2V11"/><path d="M21.5 9v5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M16 12.5h2M3 9h15V6"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M3.5 9h17M10 9v11"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="M8.2 10.8l6.6-4M8.2 13.2l6.6 4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.7 3.5 5.5 3.5 8.5s-1 5.8-3.5 8.5c-2.5-2.7-3.5-5.5-3.5-8.5s1-5.8 3.5-8.5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"/></symbol>
+</svg>
+<header class="site">
+  <div class="wrap id">
+    <div class="uni"><span class="logo"><img src="img/cnu-logo.png" alt="Chonnam National University" width="404" height="125"></span><div><b>AI Applications for Education</b><span>Final project portfolio</span></div></div>
+    <div class="me"><b>Sampurno Adifa Fajri</b><span>202630349</span></div>
+  </div>
+  <nav class="wrap tabs" aria-label="Portfolio">
+<a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+<a href="presentation.html"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>Presentation</a>
+<a href="images.html"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>Images</a>
+<a href="video.html"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Video</a>
+<a href="chatbot.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Chatbot</a>
+</nav>
+</header>
+<section class="hero band" aria-labelledby="title" style="--hr:1.7fr"><div class="wrap">
+<div><p class="kicker"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Chatbot</p><h1 id="title">My chatbot in Replika</h1><p>For the chatbot task I tried four tools: Replika, D-ID, Chatling and Soul Machines. I chose Replika, where I made a chatbot friend called Bob.</p><p>Replika is more fun and interactive than the other three, which are made for businesses. The chat happens inside the Replika app, so this page shows screenshots. Use the arrows to go through them.</p><ul class="facts"><li><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Main tool: Replika (replika.com)</li><li><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>My Replika: Bob, set as a friend</li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Free plan</li></ul></div>
+<div class="viewer" data-deck="botreplika" data-n="6" data-thumbs data-caps="Profile: relationship role, backstory and voice style|Diary: Bob writes about our first chat|Adding a memory by hand|New memories that Bob saved from our chat|My conversation with Bob about Korean Learning Hub|Walking around the 3D room"><div class="track" tabindex="0" aria-label="Replika screenshots deck, use left and right arrow keys"></div><div class="ctrl"><button type="button" class="prev" aria-label="Previous slide">‹</button><button type="button" class="next" aria-label="Next slide">›</button><span class="count" aria-live="polite"></span></div><p class="cap"></p><div class="thumbs"></div></div>
+</div></section>
+<section class="brief band" aria-labelledby="brief-h"><div class="wrap">
+<h2 id="brief-h"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>What I told Bob</h2>
+<div><blockquote>"Aku ingin membantu mahasiswa atau pelajar yang mau study abroad ke Korea. Dengan adanya Korean Learning Hub ini setidaknya membantu untuk mengenali cara membaca dan kosakata simple dengan mudah melalui platform berbasis web."</blockquote><small>I wrote to Bob in Indonesian. In English: "I want to help university and school students who want to study abroad in Korea. Korean Learning Hub can at least help them learn how to read and learn simple vocabulary through a web-based platform." Bob answered in English.</small></div>
+</div></section>
+<section id="process" class="band" aria-labelledby="process-h"><div class="wrap">
+<h2 id="process-h">How I made it</h2><p class="lede">Replika does not have a setup form. You build the character by chatting and by changing the profile, memory and room.</p><div class="steps"><figure><img src="img/r-profile.jpg" alt="Replika profile with relationship options, backstory and voice styles" width="1600" height="908" loading="lazy"><figcaption><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><b>Figure 1. Profile</b>I set Bob as a friend. The other roles are Boyfriend, Husband, Brother and Mentor, and they are locked on the free plan. I can also write a backstory of up to 500 characters and choose a voice style like Caring, Confident or Calm.</figcaption></figure><figure><img src="img/r-memory.jpg" alt="Replika New memories screen listing what Bob learned" width="1600" height="908" loading="lazy"><figcaption><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg><b>Figure 2. Memory</b>After our chat, Bob showed a list of new memories, for example "Adi wants to help students who want to study abroad in Korea". I could choose which ones to keep. I can also add memories myself.</figcaption></figure><figure><img src="img/r-diary.jpg" alt="Replika diary entry written by Bob" width="1600" height="908" loading="lazy"><figcaption><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><b>Figure 3. Diary</b>Bob writes a diary. In the first entry he wrote about meeting me and wanting to learn more about me. It shows how the chatbot "sees" the conversation.</figcaption></figure><figure><img src="img/r-room.jpg" alt="Bob playing guitar in his 3D room with a telescope and a chair" width="1600" height="908" loading="lazy"><figcaption><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><b>Figure 4. Room and activities</b>Bob lives in a 3D room that I can walk around in. He plays guitar and there is a telescope and furniture. The room and activities make the app feel like a game.</figcaption></figure></div>
+</div></section>
+<section id="pros" class="band" aria-labelledby="pros-h"><div class="wrap">
+<h2 id="pros-h">Pros and cons of Replika</h2><p class="lede">These points come from chatting with Bob and trying the different parts of the app.</p>
+<div class="cols"><div><h3><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Pros</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><div><b>Fun and interactive</b>The 3D avatar, the room and the activities make Replika more interesting than a normal chat window. I did not get bored while testing it.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg><div><b>Memory</b>Bob remembered my goal from the chat and saved it as a memory. I can check, keep or delete what he remembers.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><div><b>Good follow-up questions</b>Bob asked about my vision for the platform and what features I wanted. The questions helped me explain my idea more clearly.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><div><b>A lot of customisation</b>I can change the personality, backstory, voice, appearance, clothes and the room. Designing the character and the environment is a creative activity.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><div><b>Diary</b>The diary shows how the chatbot understood the conversation. This could be a fun way to start a discussion about how AI works.</div></li></ul></div>
+<div class="con"><h3><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg>Cons</h3><ul><li><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg><div><b>Made for friendship</b>Replika is a companion app. Some roles are Boyfriend and Husband, and the Mentor role is locked behind PRO. For school students, a teacher would need to set clear rules.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><div><b>Language</b>I wrote in Indonesian and Bob answered in English. For Indonesian students who are beginners in English, this could be difficult.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-gap"/></svg><div><b>No knowledge base</b>I cannot upload lesson material, so Bob cannot teach Hangeul from my own lessons. D-ID, Chatling and Soul Machines all have a knowledge base.</div></li><li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><div><b>PRO upgrade</b>An "Unlock Replika PRO" banner is always on screen. The advanced model, unlimited voice messages, image generation and more activities need PRO.</div></li></ul></div></div>
+</div></section>
+<section id="compare" class="band" aria-labelledby="compare-h"><div class="wrap">
+<h2 id="compare-h">Replika compared with other tools</h2><p class="lede">I also tried D-ID, Chatling and Soul Machines. These three are built for companies, so they have more settings for work.</p>
+
+<div class="matrix"><table><thead><tr><th>Tool</th><th><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Made for</th><th><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Setup</th><th><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Knowledge</th><th><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Free plan</th></tr></thead><tbody><tr class="win"><th>Replika</th><td>Friendship and daily chat</td><td>Avatar, personality, voice, room</td><td>Memories from the chat</td><td>Mentor role and advanced model need PRO</td></tr><tr><th>D-ID</th><td>Talking video avatar for a website</td><td>5 steps: avatar, voice, behaviour, knowledge, conversation</td><td>Text, files, media and slide decks</td><td>Premium voices need Pro</td></tr><tr><th>Chatling</th><td>Website chat widget for a business</td><td>Use case template, instructions, widget design</td><td>Can answer only from the knowledge base</td><td>Analytics and some features locked</td></tr><tr><th>Soul Machines</th><td>Digital humans for companies</td><td>Templates, role and objectives</td><td>PDF, link or text snippet</td><td>Free trial of a business plan</td></tr></tbody></table></div>
+<div class="tool"><div class="media"><div class="viewer" data-deck="botdid" data-n="8" data-caps="Creating an avatar from a photo or a video|Voice settings: Indonesian is in the language list|Voice library: premium voices need the Pro plan|Behaviour: role, personality and agent prompt|Knowledge settings and creativity level|Adding media and a slide deck for the agent to present|Greeting, conversation starters and camera settings|Topics to avoid, response length and memory settings"><div class="track" tabindex="0" aria-label="D-ID screenshots deck, use left and right arrow keys"></div><div class="ctrl"><button type="button" class="prev" aria-label="Previous slide">‹</button><button type="button" class="next" aria-label="Next slide">›</button><span class="count" aria-live="polite"></span></div><p class="cap"></p></div></div><div><h3>D-ID</h3><dl><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><dt>Features</dt><dd>A talking video avatar. You can choose an avatar or create one from a photo, pick a language and voice (Indonesian voices like Leo and Adam are available), and add knowledge, images, videos or a slide deck for the agent to present.</dd><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><dt>Usability</dt><dd>The five tabs are clear. In preview mode there was no sound or face animation, so I could not see the avatar talk. Premium voices need the Pro plan.</dd><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><dt>Outcome</dt><dd>D-ID is the closest to a virtual teacher with a face. Setting it up felt like setting up a work tool.</dd></dl><p class="verdict">D-ID could be good for a lesson where an avatar explains slides, but it needs a paid plan for the best voices.</p></div></div><div class="tool"><div class="media"><div class="viewer" data-deck="botchatling" data-n="10" data-caps="Setup: I picked the Education Admissions use case|Fine-tune: AI model and instructions|Widget design for my bot Guru Korea|Dashboard: some parts are empty on the free plan|Analytics: most charts say Upgrade to view|Workflow templates|Sync contacts to a CRM workflow|Playground: testing Guru Korea in Indonesian|Conversation log of my test|Human handoff settings"><div class="track" tabindex="0" aria-label="Chatling screenshots deck, use left and right arrow keys"></div><div class="ctrl"><button type="button" class="prev" aria-label="Previous slide">‹</button><button type="button" class="next" aria-label="Next slide">›</button><span class="count" aria-live="polite"></span></div><p class="cap"></p></div></div><div><h3>Chatling</h3><dl><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><dt>Features</dt><dd>A setup wizard with use cases like Education Admissions, a GPT-6.1 Sol model, written instructions and a widget design. I made a bot called "Guru Korea" with an Indonesian greeting. It also has workflows, CRM sync and human handoff.</dd><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><dt>Usability</dt><dd>Setup was easy. In the Playground I asked "Bisakah kamu bantu translate kan hangeul?" and it answered in Indonesian and asked me to send the text. Most dashboard charts showed "Upgrade to view".</dd><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><dt>Outcome</dt><dd>Chatling is the most practical tool for a help chat on a real website. Many features, like CRM sync and Slack alerts, are for businesses.</dd></dl><p class="verdict">Chatling would be my choice for a help desk on the Korean Learning Hub website.</p></div></div><div class="tool"><div class="media"><div class="viewer" data-deck="botsoul" data-n="4" data-caps="Agent templates, mostly for healthcare and business|Role, purpose, greeting and objectives|Knowledge from a PDF, a link or a text snippet|Connecting the agent with Zapier or an API"><div class="track" tabindex="0" aria-label="Soul Machines screenshots deck, use left and right arrow keys"></div><div class="ctrl"><button type="button" class="prev" aria-label="Previous slide">‹</button><button type="button" class="next" aria-label="Next slide">›</button><span class="count" aria-live="polite"></span></div><p class="cap"></p></div></div><div><h3>Soul Machines</h3><dl><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><dt>Features</dt><dd>Digital human templates like Client Success Companion and Clinical Onboarding Coach. You can set the role, purpose, greeting, topics to avoid and objectives, add knowledge from a PDF, link or text, and connect it with Zapier or an API.</dd><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><dt>Usability</dt><dd>The interface looks polished. Most templates are for healthcare and business, and a trial banner was always at the top.</dd><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><dt>Outcome</dt><dd>The digital humans look impressive, but the tool is made for companies.</dd></dl><p class="verdict">Soul Machines is interesting to try, but I could not find a template that fits a classroom.</p></div></div>
+<div class="why"><h3><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Why I chose Replika</h3><div><p>I chose Replika because I could explore a lot in it. The interface is interactive and fun, so testing it did not feel boring. The other three tools are made for business, and Replika felt closer to how a student would use a chatbot.</p><p>Replika also has a lot of customisation for the avatar and the environment, which can train creativity. For a real school website, though, I would still need a tool with a knowledge base like Chatling.</p></div></div>
+</div></section>
+<section id="education" class="band" aria-labelledby="edu-h"><div class="wrap">
+<h2 id="edu-h">Chatbots in education</h2><p class="lede">A chatbot like Replika is different from a teacher bot. It could still be useful for practice and creativity.</p>
+<div class="grid3"><div><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><h3>Conversation practice</h3><p>Students can practise writing in English with a partner who is always available and asks follow-up questions. Shy students might feel less nervous chatting with Bob than with a classmate.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><h3>Creativity</h3><p>Students could design a character with a backstory, voice and room, and then explain their choices to the class. This mixes creative writing with technology.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h3>Learning about AI</h3><p>The memory list and the diary show what the chatbot learned from the chat. A teacher could use them to discuss how AI collects and uses personal information.</p></div></div>
+<h3 class="sub">Limits and challenges</h3>
+<div class="grid3 limits"><div><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><h3>Ethical</h3><p>Replika has romantic roles, and some users may become emotionally attached to their chatbot. This is a risk for young students. The app also saves personal information as memories, so students should know what they share.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><h3>Practical</h3><p>The Mentor role, the advanced model and unlimited voice messages need PRO. A school would have to pay for each student, and the PRO banner is always visible.</p></div><div><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><h3>Technical</h3><p>I cannot upload lesson material or control what Bob teaches. He also answered in English when I wrote in Indonesian, so the teacher has limited control over the language.</p></div></div>
+</div></section>
+<section id="reflection" class="band" aria-labelledby="ref-h"><div class="wrap">
+<h2 id="ref-h"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>What I learned</h2><div><p>The chatbot task was different from the other three, because I did not make a file at the end. I spent time with a character, and the result is the conversation and what Bob remembered.</p><p>Replika was the most enjoyable tool in this course for me. After a while I also noticed how much it remembers about me. The memory list is useful, but it shows that students need to be careful with personal information.</p><p>I also found that "fun" and "useful for teaching" are two different things. Replika is fun and good for practice, but Chatling or D-ID would be better for teaching real lesson content. If I built a chatbot for the Korean Learning Hub, I would use Chatling for the website and keep Replika as an idea for conversation practice.</p></div>
+</div></section>
+<footer>Sampurno Adifa Fajri · 202630349 · Chonnam National University · AI Applications for Education · December 2026</footer>
+<script>
+{
+  for (const v of document.querySelectorAll('.viewer')) {
+    const deck = v.dataset.deck, n = +v.dataset.n, track = v.querySelector('.track');
+    const count = v.querySelector('.count'), hero = v.hasAttribute('data-thumbs');
+    const caps = (v.dataset.caps || '').split('|'), capEl = v.querySelector('.cap');
+    track.innerHTML = Array.from({length: n}, (_, i) =>
+      `<img src="img/${deck}-${i + 1}.jpg" alt="${caps[i] || deck + ' slide ' + (i + 1)}" width="1280" height="720"${hero && i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>`).join('');
+    const th = v.querySelector('.thumbs');
+    if (th) th.innerHTML = Array.from({length: n}, (_, i) =>
+      `<button type="button" aria-label="Go to slide ${i + 1}"><img src="img/${deck}-${i + 1}-t.jpg" alt="" width="320" height="180" loading="lazy"></button>`).join('');
+    const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = i => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({left: i * track.clientWidth}); };
+    const show = () => {
+      const i = cur(); count.textContent = `${i + 1} of ${n}`;
+      if (capEl) capEl.textContent = caps[i] || '';
+      if (th) th.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', k === i));
+    };
+    v.querySelector('.prev').addEventListener('click', () => go(cur() - 1));
+    v.querySelector('.next').addEventListener('click', () => go(cur() + 1));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
+    });
+    if (th) th.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go([...th.children].indexOf(b)); });
+    let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(show, 60); });
+    show();
+  }
+}
+</script>
+</body>
+</html>
